@@ -1,21 +1,11 @@
 /* Black and red, like a two-colour typewriter ribbon. */
 :root {
   color-scheme: light dark;
-  --paper: #f6f7f8;
-  --ink: #17191c;
-  --faded: #565c64;
-  --red: #c01722;
-  --rule: #cfd3d8;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #15171a;
-    --ink: #e6e8ea;
-    --faded: #a0a7af;
-    --red: #ff6f69;
-    --rule: #363b41;
-  }
+  --paper: light-dark(#f6f7f8, #15171a);
+  --ink: light-dark(#17191c, #e6e8ea);
+  --faded: light-dark(#565c64, #a0a7af);
+  --red: light-dark(#c01722, #ff6f69);
+  --rule: light-dark(#cfd3d8, #363b41);
 }
 
 *,
@@ -76,9 +66,24 @@ a:hover {
   color: var(--red);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 3px;
+}
+
+/* A half-filled circle. */
+.theme {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+  cursor: pointer;
 }
 
 .employer {
